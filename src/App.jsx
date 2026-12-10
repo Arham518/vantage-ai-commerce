@@ -7,6 +7,10 @@ import Shop from './pages/Shop.jsx';
 import Product from './pages/Product.jsx';
 import AIStudio from './pages/AIStudio.jsx';
 import VisualSearch from './pages/VisualSearch.jsx';
+import TryOn from './pages/TryOn.jsx';
+import Mood from './pages/Mood.jsx';
+import Mission from './pages/Mission.jsx';
+import Collab from './pages/Collab.jsx';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -32,6 +36,10 @@ export default function App() {
           <Route path="product/:id" element={<Product />} />
           <Route path="ai" element={<AIStudio />} />
           <Route path="visual-search" element={<VisualSearch />} />
+          <Route path="try-on" element={<TryOn />} />
+          <Route path="mood" element={<Mood />} />
+          <Route path="mission" element={<Mission />} />
+          <Route path="collab" element={<Collab />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
