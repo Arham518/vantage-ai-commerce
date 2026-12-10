@@ -6,11 +6,12 @@ import { Rating, Price, Button, Tabs, Icon, Badge, SampleTag } from '../componen
 import { InsightPanel, ProductComparison } from '../components/ai.jsx';
 import { useStore } from '../context/Store.jsx';
 
+const TONES = { Sand: '#D9C9A8', Olive: '#8A8A5A', Navy: '#2E3A59', Brass: '#B8A06A', Steel: '#C6C6BE', White: '#F2F2EE', Grey: '#9A9A93', Black: '#15171A', Oak: '#C9A978', Walnut: '#6B4A32', Oat: '#E4DCC8', Charcoal: '#3A3A36', Silver: '#C6C6BE', Tan: '#B8875A', Cream: '#F0E8D8' };
 function Options({ p, color, setColor, size, setSize, err }) {
   return (
     <>
       {p.colors.length > 0 && <div className="stack g2"><b className="text-body-sm">Colour: <span className="muted" style={{ fontWeight: 400 }}>{color}</span></b>
-        <div className="row g3">{p.colors.map((c, i) => <button key={c} aria-label={c} aria-pressed={color === c} title={c} className={`swatch ${color === c ? 'on' : ''}`} style={{ background: ['#D9C9A8', '#8A8A5A', '#2E3A59', '#B8A06A', '#C6C6BE', '#15171A'][(i + p.id.length) % 6] }} onClick={() => setColor(c)} />)}</div></div>}
+        <div className="row g3">{p.colors.map((c, i) => <button key={c} aria-label={c} aria-pressed={color === c} title={c} className={`swatch ${color === c ? 'on' : ''}`} style={{ background: TONES[c] || '#C6C6BE' }} onClick={() => setColor(c)} />)}</div></div>}
       {p.sizes.length > 0 && <div className="stack g2"><b className="text-body-sm">Size</b>
         <div className="row wrap g2">{p.sizes.map((s) => <button key={s} className={`chip ${size === s ? 'on' : ''}`} aria-pressed={size === s} onClick={() => setSize(s)} style={{ minWidth: 48, justifyContent: 'center' }}>{s}</button>)}</div>
         {err && <span className="err-text" role="alert">{err}</span>}</div>}

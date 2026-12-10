@@ -181,7 +181,7 @@ button.chip:hover{background:var(--color-bg-subtle)}
 .pcard .body{padding:14px;display:flex;flex-direction:column;gap:6px}
 .pcard .name{font:600 15px var(--font-sans)}
 .pcard.oos .img{opacity:.7}
-.sale-tag{position:absolute;left:12px;top:12px}
+.sale-tag{align-self:flex-start}
 .skel{background:var(--color-bg-subtle);border-radius:var(--radius-sm);animation:pulse 1.2s infinite alternate}
 @keyframes pulse{from{opacity:1}to{opacity:.5}}
 .cat{border-radius:var(--radius-lg);padding:16px;height:180px;display:flex;align-items:flex-end;justify-content:space-between;background:var(--img-2);transition:background var(--motion-base);width:100%}
@@ -292,3 +292,5 @@ button.chip:hover{background:var(--color-bg-subtle)}
 .auth-side{background:var(--color-accent-tint);padding:64px;display:flex;flex-direction:column;justify-content:center;gap:16px}
 .auth-form{padding:64px;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:520px;width:100%;margin:0 auto}
 @media(max-width:900px){.auth{grid-template-columns:1fr}.auth-side{display:none}.auth-form{padding:32px var(--page-margin)}}
+.stack>.searchbar{flex:none;width:100%}
+.pcard .img .wish{margin-left:auto}

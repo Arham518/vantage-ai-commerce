@@ -105,7 +105,7 @@ export function Footer() {
         </div>
         <div><h5>Shop</h5><Link to="/shop?cat=new">New in</Link><Link to="/shop?cat=women">Women</Link><Link to="/shop?cat=men">Men</Link><Link to="/shop?cat=home">Home</Link><Link to="/shop">Gift cards</Link></div>
         <div><h5>Support</h5><Link to="/dashboard">Order tracking</Link><Link to="/dashboard">Returns</Link><Link to="/checkout">Shipping</Link><Link to="/ai">Contact us</Link></div>
-        <div><h5>Company</h5><Link to="/">About</Link><Link to="/">Careers</Link><Link to="/">Sustainability</Link><Link to="/observatory">Observatory</Link></div>
+        <div><h5>Company</h5><Link to="/">About</Link><Link to="/">Careers</Link><Link to="/">Sustainability</Link><Link to="/observatory">Observatory</Link><Link to="/design-system">Design system</Link></div>
       </div>
       <hr style={{ border: 0, borderTop: '1px solid #3A3A36', margin: '28px 0 16px' }} />
       <div className="row between wrap g3" style={{ font: '400 12px var(--font-sans)', color: '#9A9A93' }}>

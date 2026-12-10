@@ -5,12 +5,19 @@ import Home from './pages/Home.jsx';
 import DesignSystem from './pages/DesignSystem.jsx';
 import Shop from './pages/Shop.jsx';
 import Product from './pages/Product.jsx';
+import Cart from './pages/Cart.jsx';
+import Checkout from './pages/Checkout.jsx';
 import AIStudio from './pages/AIStudio.jsx';
 import VisualSearch from './pages/VisualSearch.jsx';
 import TryOn from './pages/TryOn.jsx';
 import Mood from './pages/Mood.jsx';
 import Mission from './pages/Mission.jsx';
 import Collab from './pages/Collab.jsx';
+import Account from './pages/Account.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import Admin from './pages/Admin.jsx';
+import Observatory from './pages/Observatory.jsx';
+import { Login, Register } from './pages/Auth.jsx';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -34,12 +41,20 @@ export default function App() {
           <Route path="design-system" element={<DesignSystem />} />
           <Route path="shop" element={<Shop />} />
           <Route path="product/:id" element={<Product />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<Checkout />} />
           <Route path="ai" element={<AIStudio />} />
           <Route path="visual-search" element={<VisualSearch />} />
           <Route path="try-on" element={<TryOn />} />
           <Route path="mood" element={<Mood />} />
           <Route path="mission" element={<Mission />} />
           <Route path="collab" element={<Collab />} />
+          <Route path="account" element={<Account />} />
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="admin/*" element={<Admin />} />
+          <Route path="observatory" element={<Observatory />} />
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
