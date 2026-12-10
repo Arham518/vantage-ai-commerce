@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, Rating, Price, Badge, Button } from './ui.jsx';
 import { useStore } from '../context/Store.jsx';
-import { fmt, priceOf } from '../data/products.js';
+import { fmt, priceOf, products } from '../data/products.js';
+import { ProductImage, ProductViewer } from './ProductImage.jsx';
+import { VIEWS } from '../3d/views.js';
 
 export function WishlistButton({ id, className = '' }) {
   const { wish, dispatch, toast } = useStore();
@@ -25,6 +27,7 @@ export function ProductCard({ p, onQuickView }) {
   return (
     <article className={`pcard ${p.stock === 0 ? 'oos' : ''}`}>
       <Link to={`/product/${p.id}`} className="img" aria-label={p.name}>
+        <ProductImage p={p} className="fill" />
         {p.sale ? <span className="sale-tag badge accent">-{Math.round((1 - p.sale / p.price) * 100)}%</span> : <span />}
         <WishlistButton id={p.id} />
         {onQuickView && <button type="button" className="qv" onClick={(e) => { e.preventDefault(); onQuickView(p); }}>Quick view</button>}
@@ -55,23 +58,23 @@ export function CategoryCard({ c }) {
   );
 }
 
-export function ProductGallery({ count = 5 }) {
+export function ProductGallery({ p }) {
+  const prod = p || products[0];
   const [i, setI] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const count = VIEWS.length;
   const go = (d) => setI((i + d + count) % count);
   return (
     <div className="gallery">
-      <div className="thumbs" role="tablist" aria-label="Product images">
-        {Array.from({ length: count }, (_, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Image ${k + 1}`} className={`thumb ${k === i ? 'on' : ''}`} onClick={() => setI(k)} />)}
+      <div className="thumbs" role="tablist" aria-label="Product views">
+        {VIEWS.map((v, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`${v.name} view`} className={`thumb ${k === i ? 'on' : ''}`} onClick={() => setI(k)}><ProductImage p={prod} view={k} size={160} className="fill" /></button>)}
       </div>
-      <div className="main" style={{ background: i % 2 ? 'var(--img-2)' : 'var(--img-1)' }}
-        onTouchStart={(e) => (e.currentTarget.dataset.x = e.touches[0].clientX)}
-        onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - +e.currentTarget.dataset.x; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
-        <div className="zoomable" style={{ transform: zoom ? 'scale(1.5)' : 'none', background: 'repeating-linear-gradient(45deg,transparent 0 24px,rgba(21,23,26,.03) 24px 48px)' }} />
+      <div className="main">
+        <ProductViewer p={prod} view={i} zoomed={zoom} />
         <button className="icon-btn sm" aria-label={zoom ? 'Zoom out' : 'Zoom in'} style={{ position: 'absolute', right: 12, top: 12 }} onClick={() => setZoom(!zoom)}><Icon n="search" s={18} /></button>
-        <button className="icon-btn sm hide-mobile" aria-label="Previous image" style={{ position: 'absolute', left: 12, top: '50%' }} onClick={() => go(-1)}><Icon n="chevron" s={18} style={{ transform: 'rotate(90deg)' }} /></button>
-        <button className="icon-btn sm hide-mobile" aria-label="Next image" style={{ position: 'absolute', right: 12, top: '50%' }} onClick={() => go(1)}><Icon n="chevron" s={18} style={{ transform: 'rotate(-90deg)' }} /></button>
-        <span className="pill" style={{ right: 12, bottom: 12 }}>{i + 1} / {count}</span>
+        <button className="icon-btn sm hide-mobile" aria-label="Previous view" style={{ position: 'absolute', left: 12, top: '50%' }} onClick={() => go(-1)}><Icon n="chevron" s={18} style={{ transform: 'rotate(90deg)' }} /></button>
+        <button className="icon-btn sm hide-mobile" aria-label="Next view" style={{ position: 'absolute', right: 12, top: '50%' }} onClick={() => go(1)}><Icon n="chevron" s={18} style={{ transform: 'rotate(-90deg)' }} /></button>
+        <span className="pill" style={{ right: 12, bottom: 12 }}>3D · drag to rotate, pinch or scroll to zoom</span>
       </div>
     </div>
   );
@@ -84,7 +87,7 @@ export function CartItem({ line, index }) {
   const low = !out && p.stock <= 3;
   return (
     <div className="cartitem">
-      <Link to={`/product/${p.id}`} className="ph" aria-label={p.name} />
+      <Link to={`/product/${p.id}`} className="ph" aria-label={p.name}><ProductImage p={p} size={160} className="fill" /></Link>
       <div className="stack grow" style={{ gap: 4, flexBasis: 160 }}>
         <Link to={`/product/${p.id}`} style={{ font: '600 15px var(--font-sans)' }}>{p.name.split(',')[0]}</Link>
         <span className="muted" style={{ font: '400 13px var(--font-sans)' }}>{[line.color, line.size && `size ${line.size}`].filter(Boolean).join(', ')}</span>

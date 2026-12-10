@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { byId, products, fmt, priceOf } from '../data/products.js';
+import { ProductImage, ProductViewer } from '../components/ProductImage.jsx';
 import { ProductGallery, ProductCard, StockBadge, WishlistButton } from '../components/shop.jsx';
 import { Rating, Price, Button, Tabs, Icon, Badge, SampleTag } from '../components/ui.jsx';
 import { InsightPanel, ProductComparison } from '../components/ai.jsx';
@@ -38,7 +39,7 @@ export function ProductQuickView({ p, onClose }) {
       <div className="modal" role="dialog" aria-label={`Quick view: ${p.name}`}>
         <div className="row between" style={{ marginBottom: 12 }}><span className="text-overline">Quick view</span><button className="icon-btn" aria-label="Close" onClick={onClose}><Icon n="x" s={22} /></button></div>
         <div className="grid grid-2" style={{ gap: 24 }}>
-          <div style={{ aspectRatio: '1', background: 'var(--img-1)', borderRadius: 16 }} />
+          <div style={{ aspectRatio: '1', background: 'var(--img-1)', borderRadius: 16, position: 'relative', overflow: 'hidden' }}><ProductImage p={p} className="fill" /></div>
           <div className="stack g4"><h3 className="text-h3">{p.name}</h3><Rating value={p.rating} reviews={p.reviews} /><Price p={p} /><p className="muted text-body-sm" style={{ margin: 0 }}>{p.blurb}</p>
             <Options p={p} {...o} /><div className="row wrap g3"><Button disabled={p.stock === 0} onClick={() => o.add(onClose)}>Add to cart</Button><Link to={`/product/${p.id}`} className="btn btn-secondary" onClick={onClose}>Full details</Link></div></div>
         </div>
@@ -67,7 +68,7 @@ function ProductView({ p }) {
     <div className="container">
       <nav className="row wrap g2 text-body-sm muted" aria-label="Breadcrumb" style={{ padding: '24px 0 8px' }}><Link to="/">Home</Link>/<Link to={`/shop?cat=${p.category}`}>{p.category}</Link>/<span style={{ color: 'var(--color-text-primary)' }}>{p.name}</span></nav>
       <div className="grid grid-2" style={{ gap: 48, alignItems: 'start', padding: '16px 0 32px' }}>
-        <ProductGallery />
+        <ProductGallery p={p} />
         <div className="stack g6">
           <div className="stack g3">
             <h1 className="text-h2">{p.name}</h1>
@@ -90,7 +91,7 @@ function ProductView({ p }) {
         <Tabs value={tab} onChange={setTab} tabs={[{ id: 'details', label: 'Details' }, { id: '3d', label: '3D viewer' }, { id: 'compare', label: 'Compare' }, { id: 'reviews', label: `Reviews (${p.reviews})` }]} />
         {tab === 'details' && <div className="grid grid-2"><div className="card stack g3"><b>Specifications</b>{[['Material', p.material], ['Delivery', p.delivery], ['SKU', 'LNN-' + p.id.toUpperCase() + '-M']].map(([k, v]) => <div key={k} className="row between text-body-sm"><span className="muted">{k}</span><span className={k === 'SKU' ? 'mono' : ''}>{v}</span></div>)}</div>
           <div className="card stack g3"><b>Delivery and returns</b><p className="text-body-sm muted" style={{ margin: 0 }}>Free delivery on orders over $75. Free 30-day returns on unworn items.</p></div></div>}
-        {tab === '3d' && <div className="placeholder3d"><div className="cube" /><Badge kind="warning">Placeholder</Badge><b>3D viewer arrives with .glb files</b><span className="muted text-body-sm">This is a frontend placeholder until models are available.</span></div>}
+        {tab === '3d' && <div className="viewer-tab"><ProductViewer p={p} /><span className="pill" style={{ right: 12, bottom: 12 }}>Drag to rotate, pinch or scroll to zoom</span></div>}
         {tab === 'compare' && <ProductComparison items={compare} pickId={compare[0].id} verdict={`${compare[0].name} is the best match for your style and budget.`} />}
         {tab === 'reviews' && <div className="grid grid-2"><div className="card stack g3"><b>Rate this product</b><Rating mode="input" value={myRating} onChange={setMyRating} />{myRating > 0 && <span className="text-body-sm" role="status">Thanks, you rated {myRating} out of 5.</span>}</div><div className="card stack g3"><div className="row between"><b>Ayesha K.</b><SampleTag /></div><Rating value={5} /><p className="text-body-sm" style={{ margin: 0 }}>Great quality. Runs half a size large, so I sized down.</p></div></div>}
       </section>

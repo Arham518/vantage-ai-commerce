@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PageTitle, Badge, Button, Input, Icon } from '../components/ui.jsx';
 import { products, fmt, priceOf } from '../data/products.js';
+import { ProductImage } from '../components/ProductImage.jsx';
 import { useStore } from '../context/Store.jsx';
 
 const people = [{ n: 'Ayesha', c: '#2D5BFF' }, { n: 'Bilal', c: '#B85200' }, { n: 'Sara', c: '#0B7A7A' }];
@@ -33,7 +34,7 @@ export default function Collab() {
       <div className="grid" id="cb" style={{ gridTemplateColumns: 'minmax(0,1fr) 340px', alignItems: 'start' }}>
         <div className="stack g3">
           {ranked.map((it, rank) => { const p = products.find((x) => x.id === it.id); return (
-            <div key={it.id} className="cartitem"><div className="ph" /><div className="stack grow" style={{ gap: 4 }}><div className="row g2"><b className="text-body-sm">{p.name}</b>{rank === 0 && votes(it) > 0 && <Badge kind="success">Top pick</Badge>}</div><span className="tnum muted text-caption">{fmt(priceOf(p))}</span>
+            <div key={it.id} className="cartitem"><div className="ph"><ProductImage p={p} size={160} className="fill" /></div><div className="stack grow" style={{ gap: 4 }}><div className="row g2"><b className="text-body-sm">{p.name}</b>{rank === 0 && votes(it) > 0 && <Badge kind="success">Top pick</Badge>}</div><span className="tnum muted text-caption">{fmt(priceOf(p))}</span>
               <div className="row g1" style={{ gap: 4 }}>{people.filter((x) => it.v[x.n]).map((x) => <span key={x.n} className="avatar" style={{ width: 22, height: 22, background: x.c, color: '#fff', fontSize: 9 }} title={x.n}>{x.n.slice(0, 2).toUpperCase()}</span>)}</div></div>
               <button className={`vote ${it.v[me] ? 'on' : ''}`} aria-pressed={!!it.v[me]} onClick={() => toggle(it.id)}><Icon n="thumbUp" s={16} />{votes(it)}</button>
               <Button size="sm" variant="secondary" onClick={() => addToCart({ id: p.id, color: p.colors[0], size: p.sizes[0] || '' })}>Add to cart</Button>

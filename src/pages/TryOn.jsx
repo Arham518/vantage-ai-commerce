@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PageTitle, Upload, Badge, Button, Icon, AITag } from '../components/ui.jsx';
 import { ProcessingIndicator, useStepper } from '../components/ai.jsx';
 import { products, fmt, priceOf } from '../data/products.js';
+import { ProductImage } from '../components/ProductImage.jsx';
 import { useStore } from '../context/Store.jsx';
 
 const wearable = products.filter((p) => ['men', 'women', 'accessories'].includes(p.category) && p.stock > 0);
@@ -27,7 +28,7 @@ export default function TryOn() {
       <div className="grid" id="to" style={{ gridTemplateColumns: '300px minmax(0,1fr) 340px', alignItems: 'start', marginTop: 24 }}>
         <div className="card stack g3"><b>1. Choose a piece</b>
           {wearable.map((x) => <button key={x.id} className="row g3" onClick={() => choose(x)} style={{ border: `1.5px solid ${x.id === pid ? 'var(--color-accent)' : 'var(--color-border-default)'}`, background: x.id === pid ? 'var(--color-accent-tint)' : '#fff', borderRadius: 12, padding: 10, textAlign: 'left' }}>
-            <span style={{ width: 44, height: 44, borderRadius: 8, background: 'var(--img-2)', flex: 'none' }} /><span className="stack"><b className="text-body-sm">{x.name.split(',')[0]}</b><span className="muted text-caption tnum">{fmt(priceOf(x))}</span></span></button>)}</div>
+            <span style={{ width: 44, height: 44, borderRadius: 8, background: 'var(--img-2)', flex: 'none', position: 'relative', overflow: 'hidden' }}><ProductImage p={x} size={120} className="fill" /></span><span className="stack"><b className="text-body-sm">{x.name.split(',')[0]}</b><span className="muted text-caption tnum">{fmt(priceOf(x))}</span></span></button>)}</div>
         <div className="stack g4">
           <div className="card stack g3"><b>2. Your photo</b><Upload label="Drag a full-length photo or choose a file" onDone={(f) => { setPhoto(URL.createObjectURL(f)); setDone(false); }} /></div>
           <div className="card stack g4" style={{ alignItems: 'center' }}>

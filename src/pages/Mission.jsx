@@ -3,6 +3,7 @@ import { PageTitle, Badge, Button, Input, AITag, Icon, Select } from '../compone
 import { ProcessingIndicator } from '../components/ai.jsx';
 import { Summary } from './Cart.jsx';
 import { products, priceOf, fmt } from '../data/products.js';
+import { ProductImage } from '../components/ProductImage.jsx';
 import { useStore } from '../context/Store.jsx';
 
 const STEPS = ['Understanding the goal', 'Searching the catalog', 'Comparing prices', 'Checking delivery dates', 'Waiting for your approval'];
@@ -47,7 +48,7 @@ export default function Mission() {
           {phase === 'running' && <div className="card stack g4"><div className="row g2"><AITag /><b>Mission in progress</b></div><ProcessingIndicator steps={STEPS} active={step} /></div>}
           {(phase === 'review' || phase === 'done') && <div className="grid" id="rv" style={{ gridTemplateColumns: 'minmax(0,1fr) 320px', alignItems: 'start' }}>
             <div className="stack g3"><div className="row g2"><AITag /><b>Proposed basket</b></div>
-              {plans[goal].map((id) => { const p = products.find((x) => x.id === id); return <div key={id} className="cartitem"><div className="ph" /><div className="stack grow"><b className="text-body-sm">{p.name}</b><span className="muted text-caption">{p.delivery} delivery. Matches your goal.</span></div><span className="tnum" style={{ fontWeight: 600 }}>{fmt(priceOf(p))}</span>
+              {plans[goal].map((id) => { const p = products.find((x) => x.id === id); return <div key={id} className="cartitem"><div className="ph"><ProductImage p={p} size={160} className="fill" /></div><div className="stack grow"><b className="text-body-sm">{p.name}</b><span className="muted text-caption">{p.delivery} delivery. Matches your goal.</span></div><span className="tnum" style={{ fontWeight: 600 }}>{fmt(priceOf(p))}</span>
                 <label className="check"><input type="checkbox" checked={!!ok[id]} disabled={phase === 'done'} onChange={(e) => setOk({ ...ok, [id]: e.target.checked })} />Include</label></div>; })}
               {over && <div className="toast error" style={{ animation: 'none' }} role="alert"><Icon n="alert" s={20} c="#A4200F" /><b>Over budget by {fmt(total - +budget)}. Untick an item.</b></div>}</div>
             <Summary title="Approve mission" subtotal={total} shipping={0}>

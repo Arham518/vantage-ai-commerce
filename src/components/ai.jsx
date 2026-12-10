@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Icon, AITag, Button, Rating, Checkbox, Badge } from './ui.jsx';
+import { ProductImage } from './ProductImage.jsx';
 import { fmt, priceOf } from '../data/products.js';
 
 export function ChatBubble({ role = 'assistant', state = 'default', children, chips, onChip, onRetry }) {
@@ -51,7 +52,7 @@ export function RecommendationCard({ p, match = 90, reason, added, compared, onA
   return (
     <div className={`rec ${added ? 'sel' : ''}`}>
       <div className="row g3" style={{ alignItems: 'flex-start' }}>
-        <div style={{ width: 72, height: 72, borderRadius: 10, background: 'var(--img-1)', flex: 'none' }} />
+        <div style={{ width: 72, height: 72, borderRadius: 10, background: 'var(--img-1)', flex: 'none', position: 'relative', overflow: 'hidden' }}><ProductImage p={p} size={160} className="fill" /></div>
         <div className="stack" style={{ gap: 4 }}><b className="text-body-sm" style={{ fontSize: 15 }}>{p.name}</b><span className="tnum" style={{ font: '600 16px var(--font-sans)' }}>{fmt(priceOf(p))}</span><Rating value={p.rating} reviews={p.reviews} /></div>
       </div>
       <div className="row g3"><span className="muted text-caption">Match</span><div className="match"><i style={{ width: match + '%' }} /></div><b className="text-caption">{match}%</b></div>
