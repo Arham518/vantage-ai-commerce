@@ -3,6 +3,10 @@ import { useEffect } from 'react';
 import { Layout } from './components/nav.jsx';
 import Home from './pages/Home.jsx';
 import DesignSystem from './pages/DesignSystem.jsx';
+import Shop from './pages/Shop.jsx';
+import Product from './pages/Product.jsx';
+import AIStudio from './pages/AIStudio.jsx';
+import VisualSearch from './pages/VisualSearch.jsx';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -24,6 +28,10 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="design-system" element={<DesignSystem />} />
+          <Route path="shop" element={<Shop />} />
+          <Route path="product/:id" element={<Product />} />
+          <Route path="ai" element={<AIStudio />} />
+          <Route path="visual-search" element={<VisualSearch />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
