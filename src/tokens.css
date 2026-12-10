@@ -1,0 +1,35 @@
+/* Design tokens from the Vantage design system (Handoff board) */
+:root {
+  --color-bg-canvas: #F6F6F3;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #EDEDE8;
+  --color-border-default: #DEDED7;
+  --color-border-strong: #8A8A83;
+  --color-text-primary: #15171A;
+  --color-text-secondary: #3A3A36;
+  --color-text-muted: #5C5E62;
+  --color-text-disabled: #9A9A93;
+  --color-accent: #2D5BFF;
+  --color-accent-hover: #1F44D6;
+  --color-accent-pressed: #1736B0;
+  --color-accent-tint: #EAF0FF;
+  --color-success: #0F6A3F; --color-success-bg: #E4F5EC;
+  --color-warning: #7A4F00; --color-warning-bg: #FFF4D6;
+  --color-danger: #A4200F; --color-danger-bg: #FDE8E6;
+  --chart-1: #2D5BFF; --chart-2: #B85200; --chart-3: #0B7A7A; --chart-4: #6B46C1; --chart-5: #5C5E62;
+  --img-1: #EDEDE8; --img-2: #E4E4DD;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px;
+  --shadow-1: 0 1px 2px rgba(21, 23, 26, 0.06);
+  --shadow-2: 0 4px 16px rgba(21, 23, 26, 0.08);
+  --shadow-3: 0 12px 32px rgba(21, 23, 26, 0.12);
+  --motion-fast: 120ms; --motion-base: 200ms; --motion-slow: 320ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --page-margin: 80px;
+}
+@media (max-width: 1439px) { :root { --page-margin: 64px; } }
+@media (max-width: 1279px) { :root { --page-margin: 32px; } }
+@media (max-width: 767px) { :root { --page-margin: 16px; } }
